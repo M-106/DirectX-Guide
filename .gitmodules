@@ -1,0 +1,6 @@
+[submodule "src/d3d12book_2ed"]
+	path = src/d3d12book_2ed
+	url = https://github.com/d3dcoder/d3d12book_2ed.git
+[submodule "src/DirectX_Learning/external/imgui"]
+	path = src/DirectX_Learning/external/imgui
+	url = https://github.com/ocornut/imgui.git

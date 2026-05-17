@@ -55,30 +55,31 @@ shows different setup solutions, msys, vs, ?
 
 <br>
 
-#### Way 1: Visual Studio
-
-FIXME -> maybe improve this guide
+#### Visual Studio
 
 1. [Download Visual Studio here](https://visualstudio.microsoft.com/de/downloads/).
 2. Run the installation process and make sure to install C++ and Gamedevelopement tools.
 3. Also create a `src` folder
-4. Next create a new project and choose "CMake Project" as base project and set the created src folder as folder and a wished name (do not place the project configure file and the project files in the same folder -> do  not check the checkbox). <br>I get now a structure like this:
+4. Next create a new project and choose "CMake Project" as base project and set the created src folder as folder and a wished name (do not place the project configure file and the project files in the same folder -> do  not check the checkbox).<br>Also add a src and a include directory and add there the `.cpp` and the `.h` (see below). <br>I get now a structure like this:
     ```text
     DirectX-Guide
     ----| README.md
     ----| src
-    ---------| DirectX-Guide
+    ---------| DirectX-Learning
     --------------| out
     --------------| CMakeLists.txt
     --------------| CMakePresets.json
-    --------------| FirstLearning
-    -------------------| FirstLearning.cpp
-    -------------------| FirstLearning.h
+    --------------| 01-Basics
     -------------------| CMakeLists.txt
+    -------------------| src
+    -----------------------| 01-Basics.cpp
+    -------------------| include
+    -----------------------| 01-Basics.h
     ```
-    > But in Visual Studio I do not see the top layer
+    > The top-level of this guide can't be seen in the VS project. The `DirectX-Learning` is the top-level dir in the VS project.
 5. Now change the global CMakeLists.txt (my project name was `DirectX-Guide`):
     ```cmake
+    # Set CMake Version and general project settings
     cmake_minimum_required (VERSION 3.26)
     project ("DirectX-Guide" LANGUAGES CXX)
 
@@ -88,80 +89,213 @@ FIXME -> maybe improve this guide
         set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<IF:$<AND:$<C_COMPILER_ID:MSVC>,$<CXX_COMPILER_ID:MSVC>>,$<$<CONFIG:Debug,RelWithDebInfo>:EditAndContinue>,$<$<CONFIG:Debug,RelWithDebInfo>:ProgramDatabase>>")
     endif()
 
+    # Set Cmake verison
     set(CMAKE_CXX_STANDARD 20)
+    set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-    # Schließen Sie Unterprojekte ein.
-    add_subdirectory ("FirstLearning")
+    # Add external libs
+    include(cmake/FetchDependencies.cmake)
+
+    # Run/add subproject CMake
+    add_subdirectory ("01_Basics")
     ```
 6. Change now the sub CMakeLists.txt:
     ```cmake
-    # Add 3rd Party Libraries
-    include("${CMAKE_SOURCE_DIR}/Scripts/FetchLibraries.cmake")
-
-
     # Add executables (.cpp/.h)
-    file(GLOB_RECURSE ENGINE_SOURCES
-        "${CMAKE_SOURCE_DIR}/FirstLearning/src/*.cpp"
+    #    => maybe remove and add every file
+    #       seperatly, then missing files will not happen (probably)
+    #       and changes in the code/cmake run will be better visible
+    file(GLOB_RECURSE ENGINE_SOURCES CONFIGURE_DEPENDS 
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"
     )
 
-    file(GLOB_RECURSE ENGINE_HEADERS
-        "${CMAKE_SOURCE_DIR}/FirstLearning/include/*.h"
+    file(GLOB_RECURSE ENGINE_HEADERS CONFIGURE_DEPENDS 
+        "${CMAKE_CURRENT_SOURCE_DIR}/include/*.h"
     )
 
-    add_executable(DirectX-Guide
-        FirstLearning.cpp
+    add_executable(DirectXGuide
+        01_Basics.cpp
         ${ENGINE_SOURCES}
-        ${ENGINE_HEADERS}
+        # ${ENGINE_HEADERS}
     )
 
-    target_include_directories(FirstLearning PRIVATE "${CMAKE_SOURCE_DIR}/FirstLearning/include")
+    target_compile_features(DirectXGuide PRIVATE cxx_std_20)
 
-    # target_link_libraries(FirstLearning PRIVATE sdl)
-    target_link_libraries(FirstLearning PRIVATE SDL3::SDL3-static)
-    # target_link_libraries(FirstLearning PRIVATE SDL3::SDL3)
+    target_include_directories(DirectXGuide PRIVATE 
+        "${CMAKE_CURRENT_SOURCE_DIR}/include"
+    )
+
+
+    # link external libs
+    target_link_libraries(DirectXGuide PRIVATE 
+        DirectXTK12
+        dxc  # manually added/downloaded
+        d3d12  # from windows sdk
+        dxgi  # from windows sdk
+        dxguid  # from windows sdk
+        imgui
+    )
     ```
-7. Right-Click on the top project folder and add new folder and type `Scripts` + right-click on this new folder and add new file which you name as `FetchLibraries.cmake`
-8. Inside of the new created file:
+7. Right-Click on the top project folder and add new folder and type `Scripts` or `cmake` + right-click on this new folder and add new file which you name as `FetchLibraries.cmake`
+8. Inside of the new created `FetchLibraries.cmake` file:
     ```cmake
-    cmake_minimum_required (VERSION 3.26)
-
     include(FetchContent)
+    set(EXTERNAL_DIR ${CMAKE_SOURCE_DIR}/external)
 
+
+    # DirectX Toolkit
     FetchContent_Declare(
-        SDL
-        GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
-        GIT_TAG release-3.2.28
+    DirectXTK12
+    GIT_REPOSITORY https://github.com/microsoft/DirectXTK12.git
+    GIT_TAG may2026
     )
 
-    set(SDL_SHARED OFF CACHE BOOL "" FORCE)
-    set(SDL_STATIC ON CACHE BOOL "" FORCE)
-    set(SDL_TEST OFF CACHE BOOL "" FORCE)
+    FetchContent_MakeAvailable(DirectXTK12)
 
-    FetchContent_MakeAvailable(SDL)
+
+
+    # DirectX Shader Compiler
+    add_library(dxc SHARED IMPORTED)
+
+    set_target_properties(dxc PROPERTIES
+        IMPORTED_CONFIGURATIONS "RELEASE;DEBUG"
+
+        IMPORTED_IMPLIB_RELEASE
+            "${EXTERNAL_DIR}/dxc/lib/x64/dxcompiler.lib"
+        IMPORTED_LOCATION_RELEASE
+            "${EXTERNAL_DIR}/dxc/bin/x64/dxcompiler.dll"
+
+        # fallback: use same files for Debug if you don't have debug build
+        IMPORTED_IMPLIB_DEBUG
+            "${EXTERNAL_DIR}/dxc/lib/x64/dxcompiler.lib"
+        IMPORTED_LOCATION_DEBUG
+            "${EXTERNAL_DIR}/dxc/bin/x64/dxcompiler.dll"
+    )
+
+    target_include_directories(dxc INTERFACE
+        "${EXTERNAL_DIR}/dxc/inc"
+    )
+
+
+
+    # ImGUI
+
+    # manually do: 
+    # cd F:/src/DirectX-Guide/src/DirectX-Learning
+    # mkdir external
+    # git submodule add https://github.com/ocornut/imgui.git
+    add_library(imgui
+        ${EXTERNAL_DIR}/imgui/imgui.cpp
+        ${EXTERNAL_DIR}/imgui/imgui_draw.cpp
+        ${EXTERNAL_DIR}/imgui/imgui_tables.cpp
+        ${EXTERNAL_DIR}/imgui/imgui_widgets.cpp
+        ${EXTERNAL_DIR}/imgui/backends/imgui_impl_dx12.cpp
+        ${EXTERNAL_DIR}/imgui/backends/imgui_impl_win32.cpp
+    )
+
+    target_include_directories(imgui PUBLIC
+        ${EXTERNAL_DIR}/imgui
+        ${EXTERNAL_DIR}/imgui/backends
+    )
+
+    target_link_libraries(imgui PUBLIC
+        d3d12
+        dxgi
+        dxguid
+    )
+
+    target_compile_definitions(imgui PUBLIC
+        IMGUI_IMPL_WIN32
+        IMGUI_IMPL_DX12
+    )
     ```
-    Which will fetch SDL during building. [See here the official repo](https://github.com/libsdl-org/SDL).
+    Which will fetch external libs during building.
+9. I also added the original code via:
+    ```git
+    cd F:/src/DirectX-Guide/src
+    git submodule update --init --recursive
+    git submodule add https://github.com/d3dcoder/d3d12book_2ed.git
+    ```
+10. Next make sure to install the **Windows SDK** by downloading the installer (and run it) under: https://learn.microsoft.com/de-de/windows/apps/windows-sdk/downloads
+11. One of the external libs used is the ImGUI which you have to clone:
+    ```bash
+    cd F:/src/DirectX-Guide/src/DirectX_Learning
+    mkdir external
+    cd external
+    git submodule init
+    git submodule add https://github.com/ocornut/imgui.git
+    ```
+12. Another external lib needed is the DirectX Shader Compiler which you should download precompiled from [GitHub](https://github.com/microsoft/DirectXShaderCompiler/releases?utm_source=chatgpt.com).<br>Just download a dxc zip file and unzip it under `cd your_repo/src/DirectX_Learning/extrnal/dxc`.<br>
+This should contain files like:
+    ```text
+    /bin/x64/dxcompiler.dll
+    /bin/x64/dxil.dll
+    /lib/x64/dxcompiler.lib
+    /include/dxcapi.h
+    ```
 
-    > SDL is here just an example external lib.
+> Also see the external libs part [here](./docs/visual_studio.md#add-external-libs).
+
+<br>
+
+Workflow:
+1. Generate files for compilation: `Project` → `Delete Cache and Reconfigure`
+2. Compile your code:<br>
+    `Build`/`Erstellen` → `Build all new`
+3. Run your code by clicking the green run button
+
+
+<!--
+<br><br>
+
+Alternativly you can compile and run your code independent from VS via MSYS2.
+
+Run CMake manually in MSYS2 / terminal
+
+This is the “classic CMake workflow”.
+
+1. open MSYS2 shell (MSYS2 MinGW 64-bit shell)
+2. go to project root
+    ```bash
+    cd /f/src/DirectX-Guide/src/DirectX_Learning
+    ```
+3. create build folder
+    ```bash
+    # if already existing, clean dir
+    rm -r build
+    
+    mkdir build
+    cd build
+    ```
+4. configure CMake<br>
+    If using Visual Studio compiler (MSVC):
+    ```bahs
+    cmake .. -G "Visual Studio 17 2022" -A x64
+    ```
+    OR Ninja (faster, recommended):
+    ```bash
+    cmake .. -G Ninja
+    ```
+5. build project
+    MSVC generator:
+    ```bash
+    cmake --build . --config Debug
+    ```
+    Ninja:
+    ```bash
+    cmake --build .
+    ```
+6. run executable<br>
+    `./Debug/DirectXGuide.exe`<br>
+    <br>
+    (or ./DirectXGuide.exe depending on generator)
+-->
 
 
 <br><br>
 
-#### Way 2: MSYS
+> Alternativly you can use GCC via MSYS or another other compiler. 
 
-...
-
-<br><br>
-
-#### Way 3: WSL
-
-How the workflow looks like?
--> For DirectX good?? Linux?
-
-<br><br>
-
-#### ?
-
-How the workflow looks like?
 
 
 <br><br>
