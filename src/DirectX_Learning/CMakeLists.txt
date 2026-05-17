@@ -16,7 +16,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 include(cmake/FetchDependencies.cmake)
 
 # Run/add subproject CMake
-add_subdirectory ("01_Basics")
+add_subdirectory ("00_Setup_Check")
+# add_subdirectory ("01_Basics")
 
 
 
