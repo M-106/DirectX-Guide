@@ -91,12 +91,34 @@ Most of my inspiration comes from the following games and their backends:
 
 I can still remember very well the magic I felt, and still feel, when thinking about and creating such software projects, the core of a novel digital world. I started with books like "Java will nur spielen: Programmieren lernen mit Spaß und Kreativität" to learn Java, my first programming language. 
 
-<!--
-<div align=center><img src="res\motivation\java_will_nur_spielen.jpg" width=30%> </img></div>
+<!-- <div align="center">
+  <img src="res/motivation/java_will_nur_spielen.jpg" width="30%" style="border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);">
+</div> -->
+
+<br><br>
 
 <div align="center">
-  <img src="res/motivation/java_will_nur_spielen.jpg" width="30%" style="border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);">
+  <img 
+    src="res/motivation/java_will_nur_spielen.jpg" 
+    width="30%" 
+    style="
+      padding: 6px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 
+        inset 0 1px 1px rgba(255, 255, 255, 0.4),
+        0 24px 48px -12px rgba(0, 0, 0, 0.45);
+    "
+  >
 </div>
+
+<br><br>
+
+<!--
+<div align=center><img src="res\motivation\java_will_nur_spielen.jpg" width=30%> </img></div>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="res/motivation/java_will_nur_spielen-dark.png">
@@ -105,84 +127,200 @@ I can still remember very well the magic I felt, and still feel, when thinking a
 </picture>
 -->
 
-<div align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="res/motivation/java_will_nur_spielen-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="res/motivation/java_will_nur_spielen-light.png">
-  <img alt="Java will nur spielen book cover" src="res/motivation/java_will_nur_spielen.jpg" width="30%">
-</picture>
-</div>
-
 Here my dream started with topics like game frameworks such as Swing and JavaFX. I remember very well this one holiday week in autumn during Halloween when we had a school project to make a game (I was in an informatics class). I was very new to programming and tried to figure out how I could make my own Pokémon game. I ended up with a game where you could only walk around on a tile grid, and that was it, but I learned so much during that project. I then continued to get better at Java and eventually learned how to make a low-budget Bomberman game in Java and JavaFX, as well as a Pi Collision project where I could see great progress. I saw more code, I learned from it, and I also learned through practice tasks. At that time, a very simple book helped me a lot in understanding how these systems work: "Java Game Programming: Ultimate Beginner's, Intermediate & Advanced Guide to Learn JAVA GAME Step-by-Step".
 
+<!-- <div align="center">
+  <img src="res/motivation/java_game.jpg" width="30%" style="border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);">
+</div> -->
+
+<br><br>
+
 <div align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="res/motivation/java_will_nur_spielen-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="res/motivation/java_will_nur_spielen-light.png">
-  <img alt="Java will nur spielen book cover" src="res/motivation/java_game.jpg" width="30%">
-</picture>
+  <img 
+    src="res/motivation/java_game.jpg" 
+    width="30%" 
+    style="
+      padding: 6px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 
+        inset 0 1px 1px rgba(255, 255, 255, 0.4),
+        0 24px 48px -12px rgba(0, 0, 0, 0.45);
+    "
+  >
 </div>
+
+<br><br>
 
 Next up, I also tried to use a more advanced game engine framework with the book "Mastering LibGDX Game Development: Leverage the power of LibGDX to create a fully functional, customizable RPG game for your own commercial title", which truly inspires me to this day. 
 
+<!-- <div align="center">
+  <img src="res/motivation/libgdx.png" width="30%" style="border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);">
+</div> -->
+
+<br><br>
+
 <div align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="res/motivation/java_will_nur_spielen-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="res/motivation/java_will_nur_spielen-light.png">
-  <img alt="Java will nur spielen book cover" src="res/motivation/libgdx.png" width="30%">
-</picture>
+  <img 
+    src="res/motivation/libgdx.png" 
+    width="30%" 
+    style="
+      padding: 6px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 
+        inset 0 1px 1px rgba(255, 255, 255, 0.4),
+        0 24px 48px -12px rgba(0, 0, 0, 0.45);
+    "
+  >
 </div>
+
+<br><br>
 
 But my experience level was not high enough to understand the book, and I was not able to solve the problems I encountered during the setup. At that time, you were pretty lonely with your problems. There was no coding agent or LLM, which nowadays helps you a lot and can solve 99% of the problems encountered in such books. Of course, back then there were online communities like Stack Overflow, which was the first place to find help, just as LLMs are now.<br>
 Later, the rendering framework OpenGL also caught my interest with the book "Warum sich der Dino furchtbar erschreckte: Lehrbuch zu Beleuchtung und Rendering mit Java, LWJGL, OpenGL, OpenCV und GLSL". It was a good step to make progress, moving from using frameworks that already handle the rendering part for you to understanding how rendering works and how to do it on your own. Still, I never fully understood this book because my experience level was too low for it.
 
+<!-- <div align="center">
+  <img src="res/motivation/Java_opengl.avif" width="30%" style="border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);">
+</div> -->
+
+<br><br>
+
 <div align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="res/motivation/java_will_nur_spielen-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="res/motivation/java_will_nur_spielen-light.png">
-  <img alt="Java will nur spielen book cover" src="res/motivation/Java_opengl.avif" width="30%">
-</picture>
+  <img 
+    src="res/motivation/Java_opengl.avif" 
+    width="30%" 
+    style="
+      padding: 6px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 
+        inset 0 1px 1px rgba(255, 255, 255, 0.4),
+        0 24px 48px -12px rgba(0, 0, 0, 0.45);
+    "
+  >
 </div>
+
+<br><br>
 
 I also often learned with online courses from Udemy, for example to make a Flappy Bird game.<br>
 Another book which I still have good memories of is "Design Patterns für die Spieleprogrammierung". It is from an awesome programmer who worked for many years at EA (back when EA used to be a talented company), and I loved this book. At that time I was still not super experienced, so I had my difficulties with its abstract wording, but I really enjoyed the passion and knowledge of making games. Nowadays, I know a lot more and understand this book much better.
 
+<!-- <div align="center">
+  <img src="res/motivation/design_pattern.jpg" width="30%" style="border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);">
+</div> -->
+
+<br><br>
+
 <div align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="res/motivation/java_will_nur_spielen-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="res/motivation/java_will_nur_spielen-light.png">
-  <img alt="Java will nur spielen book cover" src="res/motivation/design_pattern.jpg" width="30%">
-</picture>
+  <img 
+    src="res/motivation/design_pattern.jpg" 
+    width="30%" 
+    style="
+      padding: 6px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 
+        inset 0 1px 1px rgba(255, 255, 255, 0.4),
+        0 24px 48px -12px rgba(0, 0, 0, 0.45);
+    "
+  >
 </div>
+
+<br><br>
 
 I also tried books like "Game Programming in C++: Creating 3D Games", which I was able to follow along with since my skills and knowledge had enhanced and improved a lot over the years. 
 
+<!-- <div align="center">
+  <img src="res/motivation/c++.png" width="30%" style="border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);">
+</div> -->
+
+<br><br>
+
 <div align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="res/motivation/java_will_nur_spielen-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="res/motivation/java_will_nur_spielen-light.png">
-  <img alt="Java will nur spielen book cover" src="res/motivation/c++.png" width="30%">
-</picture>
+  <img 
+    src="res/motivation/c++.png" 
+    width="30%" 
+    style="
+      padding: 6px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 
+        inset 0 1px 1px rgba(255, 255, 255, 0.4),
+        0 24px 48px -12px rgba(0, 0, 0, 0.45);
+    "
+  >
 </div>
+
+<br><br>
 
 I reached an important peak when making my own game, [Falling Champion](https://github.com/M-106/Falling-Champion). It was not my first game, but it was the first time I was so inspired to make a game completely without any school project or grade. I even made it during my exams, when I should have been using my time to study, because I was so happy to make my own game. I also wrote a whole documentation of over 30 pages completely by myself (at that time there were no LLMs), even including UML diagrams. After that, I eventually realized that making games is tiring, and I was not sure in which direction I wanted to continue. What would be the next step? Did I want to use my skills in Java and C++ to make awesome 2D games, should I try to make 3D games, should I learn 3D game engines, or should I learn how to make music, sprites, and other assets on my own? I got to a point where I had to ask myself how to continue and, because these were only my own private projects, what I really wanted to do.<br>
 In the following years, I could not find a solution for myself, so I continued with my main studies in deep learning. At the same time, I gathered more and more experience in Python (which became my new comfort programming language) and C++ (which became my new favorite language), and I also gained some knowledge about Unreal Engine Blueprints and C++. Through this, I realized that I do not want to use a game engine or a heavy framework. I want to build game engines on my own. Since my greatest inspirations were mainly built on top of DirectX, my dream since then has been to learn this rendering library. You can see that it took me many years and a big break in my private dream of making games to figure out how I wanted to continue. Of course, I was always busy, as there was always much to do for my bachelor's and master's degrees in deep learning and in other parts of life. Life never gets boring.<br>
 Even after setting my new direction, it took me about a year to clearly set the focus, because I was still sometimes not sure if I should learn Vulkan or Unreal Engine instead. In the end, I decided on DirectX. With the book "Introduction to 3D Game Programming with DirectX 12", I found a really nice resource that guided me step by step, and at the same time I would learn the tool that most of my idol games used. Very exciting. And here we are...
 
+<!-- <div align="center">
+  <img src="./res/3D_Game_Programming_Using_DirectX12_Frank_Luna_Cover.jpg" width="30%" style="border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);">
+</div> -->
+
+<br><br>
+
 <div align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="res/motivation/java_will_nur_spielen-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="res/motivation/java_will_nur_spielen-light.png">
-  <img alt="Java will nur spielen book cover" src="./res/3D_Game_Programming_Using_DirectX12_Frank_Luna_Cover.jpg" width="30%">
-</picture>
+  <img 
+    src="./res/3D_Game_Programming_Using_DirectX12_Frank_Luna_Cover.jpg" 
+    width="30%" 
+    style="
+      padding: 6px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 
+        inset 0 1px 1px rgba(255, 255, 255, 0.4),
+        0 24px 48px -12px rgba(0, 0, 0, 0.45);
+    "
+  >
 </div>
+
+<br><br>
 
 My history shows that I often tried to follow my dream and bought books and courses that were ahead of my experience, so I often could not make much progress with them. Still, I would claim that I learned a lot from every single one of them. Interestingly, as I got more experienced, I lost my motivation due to the many possibilities and because I realized how difficult it is to make your own game if you do everything yourself, especially if you want to move closer to the games you love (which usually have hundreds of talented experts working for years to achieve such excellent results). I think what I learned from that is that you should not give up on your dreams. Sometimes you must adjust your dreams and change your expectations, but it is important to follow them. You might have to learn a lot and buy a lot of books, but at some point you find the right resource at the right time. The way to your dream is an important part of it. You will come to a point where you have to decide where to go right now, but remember that this is not forever. You can still change your path and direction at any point. Just continue, because sometimes the struggles are simply an important part of finding the right path.
 
 
 **The Way of Programming**
 
-Another important and very difficult topic is AI and LLMs. Of course, programmers are lazy, so you use the tools that are available. In my time, that was Stack Overflow, courses, and books. I read code, read explanations, and sometimes just took the code and adjusted it to my problem. Still, I always had to think about the core structure on my own. For many problems, I found no solution on the internet, and even if I did, it was sometimes very hard to fix them.<br>
+Another important and very difficult topic is AI and LLMs. Of course, programmers are lazy, so you use the tools that are available. In my time, that was Stack Overflow, courses, and books. I read code, read explanations, and sometimes just took a snippet and adjusted it to my problem. Still, I always had to figure out the core structure on my own. For many problems, there was no clear answer on the internet, and even when there was, fixing it was often a real grind.
+
+With the rise of Large Language Models and the ability to ask for personalized help from an expert in almost every field, it became much easier to fix setup issues and work through algorithmic questions.
+That got even bigger with coding agents that read and write directly across all your files and understand a whole complex project in seconds. I could probably recreate all my past game projects, which took me maybe half a year combined, in a single day, and the result might even be much better. At my current job as a machine learning engineer, I barely program by myself anymore. My company wants me to use Claude Code to be more efficient, and the result is most likely better too. So that brings up a real question: why should anyone write code anymore?
+
+I will be honest, I miss struggling alone without LLM help on my side. Writing everything line by line, reading other people's code, and figuring out how to adapt it to my project was much harder and much slower-paced. I am convinced my code was not more readable, maintainable, or generally better than what current coding agents produce, yet it was my code. It is what I studied for years, and nowadays it feels like a dying art, because thinking through design patterns and architecture takes time and effort that often seems ignored. My teacher used to say in 2025 that programmers do not need to write code anymore, they just have to read code more, check for errors, and write good prompts to guide the LLM. However, I already see that even this is shifting. People also risk forgetting how to read code properly when LLMs write so fast that micromanaging architecture feels slow, and generating tests or letting tests check output scales better than reading ten thousand lines of generated code in a few minutes.
+
+At the same time, there is a real hidden cost when we skip the struggle. If you never debug a broken setup or trace a tricky memory bug yourself, you lose the mental map of how systems actually fail in production, and when an AI agent introduces a subtle edge-case bug deep inside a large codebase, spotting what went wrong becomes much harder. Programming is hard, yet nowadays almost anyone can build complex software that works well, performs well, and stays secure if tested properly.
+
+For me, that is honestly sad. I love programming, and I cannot compete with the speed and knowledge distillation of LLMs. That makes my daily work easier, but also less interesting, because I genuinely enjoy the act of programming.
+So for my private dream of making games and this project of learning DirectX, I decided to use LLMs only for guidance or explanations, with zero copy-pasting and coding agents strictly forbidden. A game engine written mostly by AI is not my game engine. This project gives me a way to keep the slow way of programming alive, to keep learning how to write cleaner code, pick up new libraries, and practice patterns. Yes, it will be much slower and the result might still be worse, but it will be my product. I will learn a lot from it, have fun doing it, and keep programming alive in my own head instead of letting my skills and passion fade.
+
+To summarize, using modern tools makes sense and is the normal way forward, but it needs the right balance. When the journey matters just as much as the final product, taking a slower, less efficient path is worth it if it gives you more fun and deeper learning. Programming is an art meant to be learned and practiced for a lifetime, and sometimes the hard way is the better way. Still, do not feel bad if you get stuck and need to use these tools to keep moving.
+
+In the end, use the tools you have fun with, enjoy what you build, and make what inspires you. What inspires me is reading about programming and programming by myself.
+
+<!-- Another important and very difficult topic is AI and LLMs. Of course, programmers are lazy, so you use the tools that are available. In my time, that was Stack Overflow, courses, and books. I read code, read explanations, and sometimes just took the code and adjusted it to my problem. Still, I always had to think about the core structure on my own. For many problems, I found no solution on the internet, and even if I did, it was sometimes very hard to fix them.<br>
 With the rise of Large Language Models and the ability to just ask for personalized help from an expert in almost every field, it is so much easier and more comfortable to fix setup problems and general algorithmic questions.
 That has become even bigger because nowadays you have coding agents that read and write directly across all your files and are able to understand a whole complex project in seconds. I could probably do all my past game projects, which together took me maybe half a year, in one day, and the result might even be much, much better. At my current job as a machine learning engineer, I do not program by myself anymore. The company wants me to use Claude Code to be more efficient, and the result is most likely better too. So that brings up the question: why should anyone code anymore?
 I will be honest, I miss the days of struggling alone without an LLM helping on my side. It was much harder to write line by line, reading others' code and trying to figure out how it could be used in the current project. It was much slower-paced, and I am convinced that my code was not more readable, maintainable, or generally better than that of current coding agents, but it was my code. It is what I learned, what I studied for many years, and what nowadays feels like a dying art, because it is hard to do and takes a lot of time to come up with design patterns and architectural thoughts, which all seem to be unimportant now. My teacher used to say (in 2025) that programmers do not need to write code anymore, that they just have to read code much more, check for errors, and give good prompts to guide the LLM. However, I currently see that even this is not true anymore. Programmers will also forget how to read code, because LLMs are so good at writing code that it is often counterproductive to give strict architectural constraints. Writing tests, or letting tests be generated, is a more efficient method, because if I generate more than 10,000 lines in a few minutes, who has the time and patience to read so much code?<br>
@@ -190,6 +328,8 @@ Programming is hard, yet nowadays everybody can create complex software that wor
 For me, that is of course very sad. I love programming, but I cannot compete with the speed and knowledge distillation ability of LLMs. Of course, that makes my work much easier, but also much less interesting, because I love programming.
 So my point is that for my private dream of making games and this project of learning DirectX, I decided to use LLMs only for guidance or help, but I will not copy and paste a single line, and coding agents are forbidden. A game engine written only by AI is not my game engine. With this project, I have the possibility to continue the old, slow way of programming, to continue learning how to write better code, learn new libraries, and learn new patterns. In that way, I can still do what I really learned and what I really wanted to do. Yes, it will be much, much slower, and the result might still be worse, but it will be my product. I will have learned a lot from it, I will have had fun during it, and I will keep "programming" alive, stopping brain rot and making sure I do not forget my inner passion. 
 To summarize, I think it is good to use modern tools, and it is the normal way forward, but it needs the right balance. If not only the result matters, but also the journey to the product, then it might be good to use a much more inefficient way if you can have more fun and a much bigger learning effect from it. Programming should not be forgotten, as it is an art that wants to be learned and practiced for a lifetime. Sometimes the hard way is the better way. Still, do not feel bad if you are stuck and need to use such tools to continue.
+
+In the end use the tools you have fun with and just have fun and make what inspries yourself. Me inspires to read about programming and program by myself. -->
 
 
 
