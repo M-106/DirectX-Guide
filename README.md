@@ -281,13 +281,17 @@ In the end, use the tools you have fun with, enjoy what you build, and make what
 > A Windows OS is required for DirectX developement!
 
 The DirectX framework should be already installed with every windows update.<br>
-To check your DirectX drivers just type `dxdiag` into your search bar in windows (or you type it in: `WIN + R`) and hit enter, this will open a window where you can see your driver and which checks your installation. <br>
+To check your DirectX drivers just type `dxdiag` (DirectX-Diagnosis) into your search bar in windows (or you type it in: `WIN + R`) and hit enter, this will open a window where you can see your driver and which checks your installation. <br>
 Explicit downloading is possible via [DirectX End-User Runtime Web Installer](https://www.microsoft.com/en-us/download/details.aspx).
 
 Reference:
 - https://support.microsoft.com/en-us/topic/how-to-install-the-latest-version-of-directx-d1f5ffa5-dae2-246c-91b1-ee1e973ed8c2
 
 <br>
+
+> `dxdiag` is also a fantastic tool to check your graphics card and if there is everything fine with it.
+
+<br><br>
 
 You also will need [Git](https://git-scm.com/install/windows), maybe [CMake](https://cmake.org/download/), maybe [Visual Studio](https://visualstudio.microsoft.com/de/) or a C++ Compiler (Clang/G++) which can be all (also CMake) get installed via [MSYS2](https://www.msys2.org/) which is recommend if you do not want to use Visual Studio.<br>
 
