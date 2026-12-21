@@ -15,6 +15,15 @@ Contents:
     - [Miscellaneous](#miscellaneous)
     - [Setter Functions](#setter-functions)
     - [Vector Functions](#vector-functions)
+    - [`XMMATRIX` vs. `XMFLOAT4X4`](#xmmatrix-vs-xmfloat4x4)
+        - [Switching between them (Load → Calculate → Store)](#switching-between-them-load--calculate--store)
+    - [Passing `XMMATRIX` to Functions (`FXMMATRIX` vs. `CXMMATRIX`)](#passing-xmmatrix-to-functions-fxmmatrix-vs-cxmmatrix)
+    - [Matrix Functions](#matrix-functions)
+        - [Core & Algebra](#core--algebra)
+        - [Transformations](#transformations)
+        - [View & Projection](#view--projection)
+
+
 
 
 
@@ -444,9 +453,151 @@ float lenSq = XMVectorGetX(XMVector3LengthSq(v1)); // 9.0f (avoids sqrt)
 | `XMVector3ComponentsFromNormal(&pParallel, &pPerpendicular, V, Normal)` | Splits `V` into components parallel and perpendicular to `Normal`. | `XMVector3ComponentsFromNormal(&par, &perp, v, n);` |
 | `XMVector3Equal(V1, V2)` | Returns `true` if the `x`, `y`, and `z` components of `V1` and `V2` are equal. | `bool eq = XMVector3Equal(v1, v2);` |
 | `XMVector3NotEqual(V1, V2)` | Returns `true` if any of `x`, `y`, or `z` differs between `V1` and `V2`. | `bool neq = XMVector3NotEqual(v1, v2);` |
+| `XMVector3NearEqual(V1, V2)` | Returns `true` if any of `x`, `y`, or `z` differs between `V1` and `V2` in a given range which is important due to float pointing inprecisions. | `bool neq = XMVector3NearEqual(v1, v2, 0.001f);` |
 
 
 > Also see the real code for this at [../../src/DirectX_Learning/00_Math/src/MathVectorDemo.cpp](../../src/DirectX_Learning/00_Math/src/MathVectorDemo.cpp).
+
+
+<br><br>
+
+#### `XMMATRIX` vs. `XMFLOAT4X4`
+
+<br>
+
+Just like `XMVECTOR` and `XMFLOAT*`, DirectXMath splits matrices into a SIMD calculation type and a storage type:
+
+- **`XMMATRIX` (for calculations):** A 4x4 matrix made of four 128-bit `XMVECTOR` rows (**512 bits / 64 bytes** total). It is 16-byte aligned and designed for local variables and intermediate math—not for storing inside structs, constant buffers, or arrays.
+- **`XMFLOAT4X4` (for storage):** A plain C++ struct holding 16 `float` values (**64 bytes**, row-major) with no strict alignment requirements. You can read/write individual entries directly via `_11`..`_44` or `m[row][col]`. (Smaller storage variants like `XMFLOAT3X3` and `XMFLOAT4X3` also exist.)
+
+```cpp
+XMFLOAT4X4 matStorage{};
+matStorage._11 = 1.0f; matStorage._22 = 1.0f; matStorage._33 = 1.0f; matStorage._44 = 1.0f;
+// Equivalent indexed access: matStorage.m[0][0] = 1.0f;
+
+```
+
+
+<br><br>
+
+#### Switching between them (Load → Calculate → Store)
+
+<br>
+
+Use `XMLoadFloat4x4` and `XMStoreFloat4x4` to move matrices across the SIMD boundary:
+
+```cpp
+XMMATRIX XM_CALLCONV XMLoadFloat4x4(const XMFLOAT4X4 *pSource); //
+void XM_CALLCONV XMStoreFloat4x4(XMFLOAT4X4 *pDestination, FXMMATRIX M); //
+
+```
+
+Typical workflow (including transposing before uploading to an HLSL constant buffer if your shader expects column-major matrices):
+
+```cpp
+XMFLOAT4X4 worldStorage;
+XMFLOAT4X4 viewStorage;
+XMFLOAT4X4 projStorage;
+
+XMMATRIX world = XMLoadFloat4x4(&worldStorage);
+XMMATRIX view  = XMLoadFloat4x4(&viewStorage);
+XMMATRIX proj  = XMLoadFloat4x4(&projStorage);
+
+XMMATRIX wvp = XMMatrixMultiply(XMMatrixMultiply(world, view), proj);
+
+XMFLOAT4X4 wvpForShader;
+XMStoreFloat4x4(&wvpForShader, XMMatrixTranspose(wvp)); //
+
+```
+
+
+
+<br><br>
+
+#### Passing `XMMATRIX` to Functions (`FXMMATRIX` vs. `CXMMATRIX`)
+
+<br>
+
+A single `XMMATRIX` counts as **four** `XMVECTOR` parameter slots toward the calling-convention register budget:
+
+* **`FXMMATRIX`:** First matrix parameter (or `const XMMATRIX&` / register-bound alias depending on platform/ABI).
+* **`CXMMATRIX`:** Second and any subsequent matrix parameters (`const XMMATRIX&`).
+
+```cpp
+inline XMMATRIX XM_CALLCONV XMMatrixMultiply(
+    FXMMATRIX M1,
+    CXMMATRIX M2
+);
+
+```
+
+
+
+<br><br>
+
+#### Matrix Functions
+
+<br>
+
+DirectXMath matrices are **row-major** by default, and functions that depend on coordinate-system handedness come in `*LH` (left-handed) and `*RH` (right-handed) variants.
+
+```cpp
+XMMATRIX world = XMMatrixScaling(2.0f, 2.0f, 2.0f)
+               * XMMatrixRotationY(XMConvertToRadians(45.0f))
+               * XMMatrixTranslation(0.0f, 1.0f, 5.0f);
+
+XMMATRIX view = XMMatrixLookAtLH(
+    XMVectorSet(0.0f, 2.0f, -5.0f, 1.0f),
+    XMVectorSet(0.0f, 1.0f,  0.0f, 1.0f),
+    XMVectorSet(0.0f, 1.0f,  0.0f, 0.0f)
+);
+
+XMMATRIX proj = XMMatrixPerspectiveFovLH(
+    XMConvertToRadians(60.0f),
+    16.0f / 9.0f,
+    0.1f,
+    100.0f
+);
+
+```
+
+<br><br>
+
+##### Core & Algebra
+
+| Function | Explanation | Example |
+| --- | --- | --- |
+| `XMMatrixIdentity()` | Returns the 4x4 identity matrix. | `XMMATRIX I = XMMatrixIdentity();` |
+| `XMMatrixMultiply(M1, M2)` | Computes the matrix product `M1 * M2`. | `XMMATRIX m = XMMatrixMultiply(a, b);` |
+| `XMMatrixTranspose(M)` | Swaps rows and columns of `M`. | `XMMATRIX t = XMMatrixTranspose(m);` |
+| `XMMatrixInverse(&pDeterminant, M)` | Computes the inverse of `M` (and optionally outputs its determinant). | `XMMATRIX inv = XMMatrixInverse(nullptr, m);` |
+| `XMMatrixDeterminant(M)` | Computes the determinant as an `XMVECTOR` with all lanes replicated. | `XMVECTOR det = XMMatrixDeterminant(m);` |
+| `XMMatrixDecompose(&outScale, &outRotQuat, &outTrans, M)` | Extracts scaling, rotation quaternion, and translation from an affine matrix. | `XMMatrixDecompose(&s, &q, &t, m);` |
+
+<br><br>
+
+##### Transformations
+
+| Function | Explanation | Example |
+| --- | --- | --- |
+| `XMMatrixScaling(ScaleX, ScaleY, ScaleZ)` | Builds a non-uniform scaling matrix. | `XMMATRIX s = XMMatrixScaling(1.0f, 2.0f, 1.0f);` |
+| `XMMatrixRotationX/Y/Z(Angle)` | Builds a rotation matrix around the X, Y, or Z axis (radians). | `XMMATRIX ry = XMMatrixRotationY(angle);` |
+| `XMMatrixRotationAxis(Axis, Angle)` | Builds a rotation matrix around an arbitrary axis vector. | `XMMATRIX r = XMMatrixRotationAxis(axis, angle);` |
+| `XMMatrixRotationQuaternion(Quaternion)` | Builds a rotation matrix from a unit quaternion. | `XMMATRIX r = XMMatrixRotationQuaternion(q);` |
+| `XMMatrixTranslation(OffsetX, OffsetY, OffsetZ)` | Builds a translation matrix from scalar offsets. | `XMMATRIX t = XMMatrixTranslation(x, y, z);` |
+
+<br><br>
+
+##### View & Projection
+
+| Function | Explanation | Example |
+| --- | --- | --- |
+| `XMMatrixLookAtLH/RH(EyePos, FocusPos, UpDir)` | Builds a view matrix from camera position, target point, and up vector. | `XMMATRIX v = XMMatrixLookAtLH(eye, target, up);` |
+| `XMMatrixLookToLH/RH(EyePos, EyeDir, UpDir)` | Builds a view matrix from camera position and a forward direction vector. | `XMMATRIX v = XMMatrixLookToLH(eye, dir, up);` |
+| `XMMatrixPerspectiveFovLH/RH(FovY, Aspect, NearZ, FarZ)` | Builds a perspective projection matrix from vertical FOV and aspect ratio. | `XMMATRIX p = XMMatrixPerspectiveFovLH(fov, aspect, 0.1f, 100.0f);` |
+| `XMMatrixOrthographicLH/RH(Width, Height, NearZ, FarZ)` | Builds an orthographic projection matrix. | `XMMATRIX o = XMMatrixOrthographicLH(w, h, 0.1f, 100.0f);` |
+
+> Note: To transform points or normals with a matrix, use the vector transform helpers (`XMVector3Transform`, `XMVector3TransformCoord`, `XMVector3TransformNormal`) rather than multiplying a vector directly by an `XMMATRIX`.
 
 
 
